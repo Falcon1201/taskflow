@@ -1,8 +1,8 @@
 global:
   smtp_smarthost:      'smtp.gmail.com:587'
-  smtp_from:           'YOUR_GMAIL@gmail.com'
-  smtp_auth_username:  'YOUR_GMAIL@gmail.com'
-  smtp_auth_password:  'YOUR_16_CHAR_APP_PASSWORD'
+  smtp_from:           'viveksingh12011992@gmail.com'
+  smtp_auth_username:  'viveksingh12011992@gmail.com'
+  smtp_auth_password:  'xcsn spwe xefu mudu'
   smtp_require_tls:    true
 
 route:
@@ -21,16 +21,7 @@ route:
 receivers:
   - name: 'email-team'
     email_configs:
-      - to: 'YOUR_GMAIL@gmail.com'
-        subject: '[{{ .Status | toUpper }}] {{ .GroupLabels.alertname }}'
-        body: |
-          {{ range .Alerts }}
-          --------------------------------------------------
-          Alert:       {{ .Annotations.summary }}
-          Description: {{ .Annotations.description }}
-          Severity:    {{ .Labels.severity }}
-          Fired at:    {{ .StartsAt.Format "2006-01-02 15:04:05 UTC" }}
-          {{ end }}
+      - to: 'viveksingh12011992@gmail.com'
         send_resolved: true
 
 inhibit_rules:
